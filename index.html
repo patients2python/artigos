@@ -68,6 +68,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offse
 .hist details ul{margin:4px 0 8px;padding-left:20px}
 .hist details li{padding:3px 0}
 .hist details a{text-underline-offset:3px}
+.contato .redes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,56px)}
+.contato .redes li{border-top:1px solid var(--rule);padding:14px 0;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
+.contato .redes b{font-weight:600;min-width:11ch}
+.contato .redes a{color:inherit;overflow-wrap:anywhere}
+@media(max-width:820px){.contato .redes{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -142,6 +147,22 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offse
           <p>O <a href="https://patients2python.github.io/editais/">Radar de editais</a>, com editais de fomento, chamadas, bolsas e consultorias em saúde. O <a href="https://patients2python.github.io/editais/vagas.html">Radar de vagas</a>, com vagas em saúde pública, dados e inteligência artificial em saúde. E o <a href="https://patients2python.github.io/noticias/">Resumo diário de saúde</a>, com as notícias de saúde pública de cada dia útil.</p>
         </article>
       </div>
+    </div>
+  </section>
+  <section class="band sec contato" id="contato">
+    <div class="wrap">
+      <h2>Contato e redes</h2>
+      <p class="sub">Onde encontrar o Greg e a Patients2Python.</p>
+      <ul class="redes">
+        <li><b>E-mail</b><a href="mailto:contato@patients2python.com.br">contato@patients2python.com.br</a></li>
+        <li><b>LinkedIn</b><a href="https://www.linkedin.com/in/gregoriovictorrodrigues/" target="_blank" rel="noopener">linkedin.com/in/gregoriovictorrodrigues</a></li>
+        <li><b>Site</b><a href="https://patients2python.com.br/" target="_blank" rel="noopener">patients2python.com.br</a></li>
+        <li><b>Instagram</b><a href="https://www.instagram.com/patients2python/" target="_blank" rel="noopener">@patients2python</a></li>
+        <li><b>YouTube</b><a href="https://www.youtube.com/@Patients2Python" target="_blank" rel="noopener">@Patients2Python</a></li>
+        <li><b>Portfólio</b><a href="https://portfolio.patients2python.com.br/" target="_blank" rel="noopener">portfolio.patients2python.com.br</a></li>
+        <li><b>Comunidade no WhatsApp</b><a href="https://chat.whatsapp.com/CcC63o657ZD8i5uU5Duj51?s=cl&amp;p=a&amp;mlu=4&amp;ilr=4" target="_blank" rel="noopener">Entrar na comunidade</a></li>
+        <li><b>WhatsApp oficial</b><a href="https://wa.me/553199275197?text=Ol%C3%A1,%20gostaria%20de%20saber%20mais%20sobre%20dados%20em%20sa%C3%BAde" target="_blank" rel="noopener">Mandar mensagem</a></li>
+      </ul>
     </div>
   </section>
 </main>
