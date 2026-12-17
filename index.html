@@ -62,54 +62,128 @@ footer p{margin:0 0 8px;max-width:80ch}
 a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 @media(max-width:820px){.lead,.grid{grid-template-columns:minmax(0,1fr)}}
 .orig{font-size:14px;color:var(--mute);font-style:italic}
-.hist ol{list-style:none;padding:0;margin:0}
-.hist>.wrap>ol>li{border-top:1px solid var(--rule);padding:12px 0}
-.hist details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
-.hist details ul{margin:4px 0 8px;padding-left:20px}
-.hist details li{padding:3px 0}
-.hist details a{text-underline-offset:3px}
 .contato .redes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,56px)}
 .contato .redes li{border-top:1px solid var(--rule);padding:14px 0;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
 .contato .redes b{font-weight:600;min-width:11ch}
 .contato .redes a{color:inherit;overflow-wrap:anywhere}
 @media(max-width:820px){.contato .redes{grid-template-columns:minmax(0,1fr)}}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:clamp(28px,4vw,48px)}
+.intro h1{font-size:clamp(28px,3.6vw,44px);font-weight:700;margin:14px 0 14px}
+.intro .apres{color:#dcdcd5;font-size:17px;margin:0 0 20px;max-width:56ch}
+.cont{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cont div{border:1px solid #33332f;border-radius:6px;padding:12px 14px}
+.cont b{display:block;font-family:Montserrat,sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,40px);line-height:1;color:var(--lime)}
+.cont span{display:block;margin-top:6px;color:#cfd0c8;font-size:14px;line-height:1.3}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:14px;color:#cfd0c8}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.radar{margin:0;width:100%;max-width:440px;justify-self:center}
+.radar svg{display:block;width:100%;height:auto}
+.radar figcaption{font-size:13px;color:#b9bab2;margin-top:6px;text-align:center}
+.radar .anel{fill:none;stroke:#f3f3ee;stroke-opacity:.16;stroke-dasharray:3 5}
+.radar .borda{fill:#161615;stroke:#f3f3ee;stroke-opacity:.28}
+.radar .eixo{stroke:#f3f3ee;stroke-opacity:.12}
+.radar text{fill:#cfd0c8;font:11px Inter,system-ui,sans-serif;paint-order:stroke;stroke:#161615;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.radar .p{fill:#8a8b83;stroke:#0f0f0f;stroke-width:1.5}
+.radar .p.hoje{fill:var(--lime)}
+.radar .p.sem{fill:#161615;stroke:#cfd0c8;stroke-width:1.5}
+.radar .p.sem.hoje{stroke:var(--lime)}
+.radar a{cursor:pointer}
+.radar a:hover .p,.radar a:focus .p{stroke:#fff;stroke-width:2.5}
+.radar a:focus{outline:none}
+.varredura{transform-origin:200px 200px;animation:gira 10s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.varredura{display:none}}
+.sep{color:#b9bab2;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-top:1px solid #33332f;padding-top:14px;margin-bottom:6px}
+.lead h2{font-size:clamp(24px,3vw,36px);font-weight:700;margin:14px 0 12px}
+.lead .quem{color:#cfd0c8;margin:0 0 10px}
+.lead .agenda span{color:#b9bab2}
+.panorama{background:var(--soft)}
+.paineis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.paineis h3{font-size:16px;font-weight:700;margin-bottom:10px}
+.paineis .nota{font-size:13px;color:var(--mute);margin:8px 0 0}
+.barras{list-style:none;margin:0;padding:0}
+.barra{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 2em;gap:10px;align-items:center;width:100%;min-height:36px;padding:4px 6px;margin:0;border:0;border-radius:3px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.barra .rot{font-size:14px;font-weight:400;color:inherit;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trilho{height:12px;background:var(--rule);border-radius:2px;overflow:hidden}
+.trilho i{display:block;height:100%;background:var(--ink)}
+.barra b,.dia b{font-size:14px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.barra:hover,.dia:hover{background:var(--rule)}
+.barra[aria-pressed=true],.dia[aria-pressed=true]{background:var(--bg);box-shadow:inset 0 0 0 1px var(--ink)}
+.barra[aria-pressed=true] .trilho i,.dia[aria-pressed=true] .col i{background:var(--lime);box-shadow:inset 0 0 0 1px var(--ink)}
+.dias{display:flex;align-items:stretch;gap:4px;height:190px}
+.dia{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 0;margin:0;border:0;border-radius:3px;background:none;color:inherit;font:inherit;cursor:pointer}
+.dia .col{flex:1;width:100%;max-width:34px;display:flex;align-items:flex-end}
+.dia .col i{display:block;width:100%;min-height:3px;background:var(--ink);border-radius:2px 2px 0 0}
+.dia .d{font-size:12px;color:var(--mute);line-height:1.25;text-align:center}
+.chip{font:inherit;font-size:14px;min-height:36px;padding:5px 12px;border:1px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.chip span{color:var(--mute);margin-left:4px}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip[aria-pressed=true] span{color:inherit;opacity:.75}
+article.realce{background:var(--soft);box-shadow:-12px 0 0 var(--soft),12px 0 0 var(--soft);transition:background .4s}
+[hidden]{display:none!important}
+@media(max-width:820px){.intro,.paineis{grid-template-columns:minmax(0,1fr)}}
+.ferramentas{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin:0 0 16px}
+.ferramentas label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}
+.ferramentas .busca{flex:1 1 320px}
+.ferramentas input,.ferramentas select{font:inherit;font-size:15px;font-weight:400;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:4px;min-height:42px;padding:8px 12px}
+.contagem{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:0 0 6px;font-size:15px;color:var(--mute)}
+.contagem button{font:inherit;font-size:14px;background:none;border:0;padding:4px 0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.contagem .chip{text-decoration:none;font-size:13px;min-height:32px;padding:4px 12px;border:1px solid var(--ink);border-radius:999px}
 </style>
 </head>
 <body>
 <header class="band">
   <div class="wrap">
     <div class="mast"><b>Radar de artigos em atenção primária</b><span id="atualizado">Atualizado toda segunda-feira</span></div>
-    <div class="lead">
+    <div class="intro">
       <div>
         <span class="tag">Artigos novos</span>
         <h1>Artigos científicos novos sobre atenção primária, toda semana</h1>
-        <p>Estudos que entraram no PubMed nos últimos sete dias sobre atenção primária no Brasil, força de trabalho, formação em medicina de família, avaliação econômica, teleconsultoria e inteligência artificial, cada um com o título em português, o tipo de estudo, o principal achado e o link para o artigo.</p>
-        <p class="src">O resumo aqui é uma síntese curta. Leia o artigo antes de citar.</p>
+        <p class="apres">Estudos que entraram no PubMed nos últimos sete dias sobre atenção primária no Brasil, força de trabalho, formação em medicina de família, avaliação econômica, teleconsultoria e inteligência artificial, cada um com o título em português, o tipo de estudo, o principal achado e o link para o artigo.</p>
+        <div class="cont" id="contadores">
+          <div><b>-</b><span>artigos na última edição</span></div>
+          <div><b>-</b><span>temas na última edição</span></div>
+          <div><b>-</b><span>artigos nas edições guardadas</span></div>
+          <div><b>-</b><span>revistas diferentes</span></div>
+        </div>
+        <div class="leg">
+          <span><i style="background:var(--lime)"></i>Última edição</span>
+          <span><i style="background:#8a8b83"></i>Edições anteriores</span>
+        </div>
       </div>
-      <div class="fig" id="resumo">
-        <div class="n" id="total">&nbsp;</div>
-        <div class="l" id="total-rotulo">carregando os artigos da semana</div>
-        <div id="destaque"></div>
-      </div>
+      <figure class="radar">
+        <svg id="radar" viewBox="0 0 400 400" role="group" aria-label="Radar de artigos: cada ponto é um artigo; quanto mais perto do centro, mais recente a edição em que entrou"></svg>
+        <figcaption>Cada ponto é um artigo, agrupado por tema. Quanto mais perto do centro, mais recente a edição em que entrou. Toque num ponto para ver o artigo.</figcaption>
+      </figure>
     </div>
+    <p class="src">O resumo aqui é uma síntese curta. Leia o artigo antes de citar.</p>
   </div>
 </header>
 
 <main>
+  <section class="band sec panorama" id="panorama">
+    <div class="wrap">
+      <h2>Panorama</h2>
+      <p class="sub" id="pan-sub">Números das edições guardadas na página. Toque numa barra para ver só aqueles artigos.</p>
+      <div class="paineis">
+        <div><h3>Artigos por tema</h3><ul class="barras" id="pan-tema"></ul><p class="nota" id="pan-tema-nota"></p></div>
+        <div><h3>Artigos por tipo de estudo</h3><ul class="barras" id="pan-tipo"></ul><p class="nota" id="pan-tipo-nota"></p></div>
+        <div><h3>Artigos por edição</h3><div class="dias" id="pan-ed"></div></div>
+      </div>
+    </div>
+  </section>
+
   <section class="band sec" id="semana">
     <div class="wrap">
       <h2 id="semana-titulo">Artigos da semana</h2>
       <p class="sub" id="semana-sub">Os artigos selecionados na edição mais recente.</p>
+      <div class="ferramentas">
+        <label for="f-ed">Edição<select id="f-ed"></select></label>
+        <label class="busca" for="busca">Buscar<input type="search" id="busca" placeholder="Palavra no título, achado, revista ou tipo de estudo" autocomplete="off"></label>
+      </div>
       <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tema"></div>
+      <p class="contagem" aria-live="polite"><span id="contagem"></span><button type="button" class="chip" id="tira-tipo" aria-pressed="true" title="Tirar o filtro de tipo de estudo" hidden></button><button type="button" id="limpar" hidden>Limpar filtros</button></p>
       <div class="grid" id="lista"></div>
-    </div>
-  </section>
-
-  <section class="band sec hist" id="anteriores" hidden>
-    <div class="wrap">
-      <h2>Semanas anteriores</h2>
-      <p class="sub">As últimas edições, da mais recente para a mais antiga.</p>
-      <ol id="hist"></ol>
     </div>
   </section>
 
@@ -137,6 +211,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offse
         <article>
           <h3>Como é escrito</h3>
           <p>O título é traduzido para o português e o achado é escrito com palavras próprias a partir do resumo do artigo, com os números que o próprio resumo traz e a limitação principal quando os autores a apontam. Cada artigo tem o link do PubMed e o DOI.</p>
+        </article>
+        <article>
+          <h3>Como ler</h3>
+          <p>No radar do topo, cada ponto é um artigo, agrupado por tema. Os pontos verdes são da última edição e os cinza, das anteriores; quanto mais longe do centro, mais antiga a edição. O Panorama mostra quantos artigos há por tema, por tipo de estudo e por edição, e cada barra filtra a lista. As edições anteriores ficam no seletor de edição.</p>
         </article>
         <article>
           <h3>Quem faz</h3>
@@ -371,14 +449,26 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offse
     } finally { clearTimeout(t); }
   };
 
-  let atual = [], filtro = '';
+  const $ = id => document.getElementById(id);
+  const pl = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+  const semAcento = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const curta = iso => { const [a, m, d] = String(iso).split('-'); return d && m && a ? `${d}/${m}/${a}` : esc(iso); };
+  const ddmm = iso => { const [, m, d] = String(iso).split('-'); return d && m ? `${d}/${m}` : esc(iso); };
+  const utc = iso => { const [a, m, d] = String(iso).split('-').map(Number); return a && m && d ? Date.UTC(a, m - 1, d) : NaN; };
+  const diasEntre = (de, ate) => Math.round((utc(ate) - utc(de)) / 864e5);
+  const suave = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  const tipoDe = a => a.tipo || 'Não informado';
 
-  const cartao = a => {
+  let EDS = [], TODOS = [];
+  const estado = {ed: '', tema: '', tipo: '', q: ''};
+  const ultima = () => (EDS[0] || {}).data || '';
+
+  const cartao = (a, mostrarEd) => {
     const quem = [a.revista, a.ano].filter(Boolean).map(esc).join(', ');
     const doi = doiUrl(a.doi);
     return `
-      <article>
-        <span class="tag">${esc(a.tema)}</span>
+      <article id="${esc(a.id)}">
+        <span class="tag">${esc(a.tema)}</span>${mostrarEd ? `<span class="tag novo">Edição de ${ddmm(a.ed)}</span>` : ''}
         <h3>${esc(a.titulo)}</h3>
         ${quem ? `<p class="quem">${quem}${a.tipo ? ' · ' + esc(a.tipo) : ''}</p>` : ''}
         ${a.achado ? `<p class="why"><b>Achado.</b> ${esc(a.achado)}</p>` : ''}
@@ -387,48 +477,191 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offse
       </article>`;
   };
 
+  const contar = (lista, f) => {
+    const m = new Map();
+    for (const x of lista) { const k = f(x); m.set(k, (m.get(k) || 0) + 1); }
+    return [...m].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]), 'pt-BR'));
+  };
+
+  const desenharContadores = () => {
+    const daUltima = TODOS.filter(a => a.ei === 0);
+    const temas = new Set(daUltima.map(a => a.tema)).size;
+    const revistas = new Set(TODOS.map(a => a.revista).filter(Boolean)).size;
+    const c = [
+      [daUltima.length, daUltima.length === 1 ? 'artigo na última edição' : 'artigos na última edição'],
+      [temas, temas === 1 ? 'tema na última edição' : 'temas na última edição'],
+      [TODOS.length, `${TODOS.length === 1 ? 'artigo' : 'artigos'} ${EDS.length === 1 ? 'na única edição guardada' : `nas últimas ${EDS.length} edições`}`],
+      [revistas, revistas === 1 ? 'revista' : 'revistas diferentes']
+    ];
+    $('contadores').innerHTML = c.map(([n, r]) => `<div><b>${n}</b><span>${esc(r)}</span></div>`).join('');
+  };
+
+  // Radar: o centro é a última edição; a distância é quantas semanas antes o artigo entrou; o ângulo agrupa por tema.
+  const desenharRadar = () => {
+    const ref = ultima();
+    if (!ref) return;
+    const C = 200, R = 178, R0 = 16, DMAX = 7 * MAX_SEMANAS;
+    const raio = d => R0 + (R - 8 - R0) * Math.min(1, Math.sqrt(Math.max(0, d) / (DMAX + 3.5)));
+    const itens = TODOS.slice().sort((a, b) => a.tema.localeCompare(b.tema, 'pt-BR') || a.ei - b.ei || a.k - b.k);
+    const n = itens.length;
+    const ang = Math.PI / 180, a0 = -60 * ang, a1 = a0 + 34 * ang;
+    let rotulos = '';
+    let s = `<circle class="borda" cx="${C}" cy="${C}" r="${R}"/>
+      <line class="eixo" x1="${C - R}" y1="${C}" x2="${C + R}" y2="${C}"/><line class="eixo" x1="${C}" y1="${C - R}" x2="${C}" y2="${C + R}"/>`;
+    for (const [d, rot] of [[7, '1 semana'], [14, '2 semanas'], [28, '4 semanas'], [DMAX, MAX_SEMANAS + ' semanas']]) {
+      const r = raio(d);
+      s += `<circle class="anel" cx="${C}" cy="${C}" r="${r.toFixed(1)}"/>`;
+      rotulos += `<text x="${C + 4}" y="${(C - r - 3).toFixed(1)}">${rot}</text>`;
+    }
+    s += `<g class="varredura"><path d="M${C} ${C} L${(C + R * Math.cos(a0)).toFixed(1)} ${(C + R * Math.sin(a0)).toFixed(1)} A${R} ${R} 0 0 1 ${(C + R * Math.cos(a1)).toFixed(1)} ${(C + R * Math.sin(a1)).toFixed(1)} Z" fill="#c4d84e" fill-opacity=".10"/><line x1="${C}" y1="${C}" x2="${(C + R * Math.cos(a1)).toFixed(1)}" y2="${(C + R * Math.sin(a1)).toFixed(1)}" stroke="#c4d84e" stroke-opacity=".55"/></g>`;
+    // Edições mais antigas primeiro, para a última ficar por cima.
+    const pontos = itens.map((x, i) => {
+      const a = -Math.PI / 2 + (i + 0.5) / n * 2 * Math.PI;
+      // Meia semana a mais, para a última edição formar um anel em volta do centro em vez de um amontoado.
+      const r = raio(diasEntre(x.ed, ref) + 3.5);
+      return {x, cx: C + r * Math.cos(a), cy: C + r * Math.sin(a)};
+    }).sort((p, q) => q.x.ei - p.x.ei);
+    for (const {x, cx, cy} of pontos) {
+      s += `<a href="#${esc(x.id)}" class="ponto" data-id="${esc(x.id)}"><title>${esc(x.tema)}: ${esc(x.titulo)} (edição de ${curta(x.ed)})</title><circle class="p${x.ei === 0 ? ' hoje' : ''}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${x.ei === 0 ? 7 : 5.5}"/></a>`;
+    }
+    s += `<circle cx="${C}" cy="${C}" r="3.5" fill="#c4d84e"/>${rotulos}`;
+    $('radar').innerHTML = s;
+  };
+
+  const barrasH = (alvo, notaId, pares, chave, ativo, max = 8) => {
+    const topo = Math.max(1, ...pares.map(p => p[1]));
+    $(alvo).innerHTML = pares.slice(0, max).map(([nome, v]) => `
+      <li><button type="button" class="barra" data-${chave}="${esc(nome)}" aria-pressed="${nome === ativo}" title="${esc(nome)}: ${pl(v, 'artigo', 'artigos')}">
+        <span class="rot">${esc(nome)}</span><span class="trilho"><i style="width:${(v / topo * 100).toFixed(1)}%"></i></span><b>${v}</b>
+      </button></li>`).join('');
+    const resto = pares.length - max;
+    $(notaId).textContent = resto > 0 ? `E mais ${pl(resto, 'outro', 'outros')} com menos artigos. Use a busca abaixo para achar.` : '';
+  };
+
+  // Panorama: números de todas as edições guardadas. Tocar numa barra filtra a lista.
+  const desenharPanorama = () => {
+    if (!EDS.length) return;
+    const ini = EDS[EDS.length - 1].data, fim = ultima();
+    $('pan-sub').textContent = (EDS.length === 1 ? `Números da edição de ${curta(fim)}.` : `Números das últimas ${EDS.length} edições, de ${curta(ini)} a ${curta(fim)}.`) + ' Toque numa barra para ver só aqueles artigos.';
+    barrasH('pan-tema', 'pan-tema-nota', contar(TODOS, a => a.tema), 'tema', estado.ed === 'todas' ? estado.tema : '');
+    barrasH('pan-tipo', 'pan-tipo-nota', contar(TODOS, tipoDe), 'tipo', estado.ed === 'todas' ? estado.tipo : '');
+    const porEd = EDS.slice().reverse().map(e => [e.data, e.itens.length]);
+    const topo = Math.max(1, ...porEd.map(p => p[1]));
+    $('pan-ed').innerHTML = porEd.map(([d, v]) => `
+      <button type="button" class="dia" data-ed="${esc(d)}" aria-pressed="${estado.ed === d && !estado.tema && !estado.tipo && !estado.q}" title="Edição de ${curta(d)}: ${pl(v, 'artigo', 'artigos')}">
+        <b>${v}</b><span class="col"><i style="height:${(v / topo * 100).toFixed(1)}%"></i></span><span class="d">${ddmm(d)}</span>
+      </button>`).join('');
+  };
+
+  const filtrar = () => {
+    const base = estado.ed === 'todas' ? TODOS : TODOS.filter(a => a.ed === estado.ed);
+    const termos = semAcento(estado.q).split(/\s+/).filter(Boolean);
+    const lista = base.filter(a => (!estado.tema || a.tema === estado.tema) && (!estado.tipo || tipoDe(a) === estado.tipo) && termos.every(t => a.busca.includes(t)));
+    return {base, lista, termos};
+  };
+
+  const gravarUrl = () => {
+    const p = new URLSearchParams();
+    if (estado.ed && estado.ed !== ultima()) p.set('edicao', estado.ed);
+    if (estado.tema) p.set('tema', estado.tema);
+    if (estado.tipo) p.set('tipo', estado.tipo);
+    if (estado.q.trim()) p.set('busca', estado.q.trim());
+    const q = p.toString();
+    try { history.replaceState(null, '', (q ? '?' + q : location.pathname) + location.hash); } catch (e) { /* sem histórico */ }
+  };
+  const lerUrl = () => {
+    const p = new URLSearchParams(location.search);
+    const ed = p.get('edicao');
+    if (ed === 'todas' || EDS.some(e => e.data === ed)) estado.ed = ed;
+    estado.tema = p.get('tema') || '';
+    estado.tipo = p.get('tipo') || '';
+    estado.q = p.get('busca') || '';
+  };
+
   const desenharLista = () => {
-    const lista = filtro ? atual.filter(a => a.tema === filtro) : atual;
-    document.getElementById('lista').innerHTML = lista.length
-      ? lista.map(cartao).join('')
-      : '<p class="vazio">Nenhum artigo nesta edição. A lista é atualizada toda segunda-feira.</p>';
-    document.querySelectorAll('#filtros button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tema === filtro)));
+    const {base, lista, termos} = filtrar();
+    const todas = estado.ed === 'todas';
+    $('semana-titulo').textContent = todas ? 'Artigos de todas as edições' : 'Artigos da edição de ' + dia(estado.ed);
+    $('semana-sub').textContent = todas
+      ? `Os artigos das ${pl(EDS.length, 'edição guardada', 'edições guardadas')} na página, da mais recente para a mais antiga.`
+      : estado.ed === ultima() ? 'Os artigos selecionados na edição mais recente.' : 'Uma edição anterior. Escolha "Última" para voltar à mais recente.';
+    $('f-ed').value = estado.ed;
+    $('busca').value = estado.q;
+    // A contagem dos temas já respeita o tipo de estudo e a busca, para bater com a lista.
+    const semTema = base.filter(a => (!estado.tipo || tipoDe(a) === estado.tipo) && termos.every(t => a.busca.includes(t)));
+    const temas = contar(semTema, a => a.tema);
+    if (estado.tema && !temas.some(t => t[0] === estado.tema)) temas.push([estado.tema, 0]);
+    $('filtros').innerHTML = [['', semTema.length], ...temas].map(([t, v]) =>
+      `<button type="button" data-tema="${esc(t)}" aria-pressed="${t === estado.tema}">${t ? esc(t) : 'Todos os temas'} (${v})</button>`).join('');
+    $('lista').innerHTML = lista.length
+      ? lista.map(a => cartao(a, todas)).join('')
+      : (estado.tema || estado.tipo || termos.length)
+        ? '<p class="vazio">Nenhum artigo com esses filtros. Tente outra palavra ou limpe os filtros.</p>'
+        : '<p class="vazio">Nenhum artigo nesta edição. A lista é atualizada toda segunda-feira.</p>';
+    const filtrando = Boolean(estado.tema || estado.tipo || termos.length || estado.ed !== ultima());
+    $('contagem').textContent = lista.length === base.length ? pl(lista.length, 'artigo', 'artigos') : `${lista.length} de ${pl(base.length, 'artigo', 'artigos')}`;
+    $('tira-tipo').hidden = !estado.tipo;
+    $('tira-tipo').innerHTML = `Tipo de estudo: ${esc(estado.tipo)}<span>×</span>`;
+    $('limpar').hidden = !filtrando;
+    desenharPanorama();
+    gravarUrl();
   };
 
   const desenhar = semanas => {
-    const s = semanas[0] || {data: '', itens: []};
-    atual = s.itens;
-    document.getElementById('total').textContent = String(atual.length);
-    document.getElementById('total-rotulo').textContent = atual.length === 1 ? 'artigo nesta edição' : 'artigos nesta edição';
-    const nTemas = new Set(atual.map(a => a.tema)).size;
-    const revistas = new Set(atual.map(a => a.revista).filter(Boolean)).size;
-    document.getElementById('destaque').innerHTML =
-      (nTemas ? `<h3>${nTemas} ${nTemas === 1 ? 'tema' : 'temas'} nesta edição</h3>` : '') +
-      (revistas ? `<p>Publicados em ${revistas} ${revistas === 1 ? 'revista' : 'revistas'}.</p>` : '');
-    if (s.data) {
-      document.getElementById('atualizado').textContent = 'Edição de ' + dia(s.data);
-      document.getElementById('semana-titulo').textContent = 'Artigos da edição de ' + dia(s.data);
-    }
-    const temas = [...new Set(atual.map(a => a.tema))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
-    if (filtro && !temas.includes(filtro)) filtro = '';
-    document.getElementById('filtros').innerHTML = temas.length > 1
-      ? [['', 'Todos'], ...temas.map(t => [t, t])].map(([v, r]) => `<button type="button" data-tema="${esc(v)}" aria-pressed="false">${esc(r)}</button>`).join('')
-      : '';
+    EDS = semanas.filter(e => e && e.data && e.itens.length);
+    TODOS = EDS.flatMap((e, ei) => e.itens.map((a, k) => ({
+      ...a, ed: e.data, ei, k, id: `art-${e.data}-${k + 1}`,
+      busca: semAcento([a.titulo, a.original, a.revista, a.tipo, a.achado, a.tema, a.ano].join(' '))
+    })));
+    estado.ed = ultima();
+    if (EDS[0]) $('atualizado').textContent = 'Edição de ' + dia(EDS[0].data);
+    $('f-ed').innerHTML = EDS.map((e, i) => `<option value="${esc(e.data)}">${i === 0 ? 'Última, ' : ''}${curta(e.data)} (${e.itens.length})</option>`).join('')
+      + (EDS.length > 1 ? `<option value="todas">Todas as edições (${TODOS.length})</option>` : '');
+    lerUrl();
+    desenharContadores();
+    desenharRadar();
     desenharLista();
-    const ant = semanas.slice(1);
-    const sec = document.getElementById('anteriores');
-    sec.hidden = !ant.length;
-    document.getElementById('hist').innerHTML = ant.map(e => `
-      <li><details><summary>Edição de ${dia(e.data)}, ${e.itens.length} ${e.itens.length === 1 ? 'artigo' : 'artigos'}</summary>
-        <ul>${e.itens.map(a => `<li><a href="${link(a.link)}" rel="noopener">${esc(a.titulo)}</a> <span class="src">${esc(a.revista)}${a.tipo ? ', ' + esc(a.tipo) : ''}</span></li>`).join('')}</ul>
-      </details></li>`).join('');
   };
 
-  document.getElementById('filtros').addEventListener('click', ev => {
+  const limpar = () => { Object.assign(estado, {ed: ultima(), tema: '', tipo: '', q: ''}); desenharLista(); };
+  const irParaLista = () => $('semana').scrollIntoView({behavior: suave(), block: 'start'});
+  // Abre um artigo vindo do radar: mostra a edição dele, sem filtros.
+  const abrir = id => {
+    const x = TODOS.find(a => a.id === id);
+    if (!x) return;
+    Object.assign(estado, {ed: x.ed, tema: '', tipo: '', q: ''});
+    desenharLista();
+    const el = $(id);
+    if (!el) return;
+    el.scrollIntoView({behavior: suave(), block: 'center'});
+    el.classList.add('realce');
+    setTimeout(() => el.classList.remove('realce'), 2200);
+  };
+
+  $('filtros').addEventListener('click', ev => {
     const b = ev.target.closest('button');
     if (!b) return;
-    filtro = b.dataset.tema || '';
+    estado.tema = b.dataset.tema || '';
     desenharLista();
+  });
+  $('f-ed').addEventListener('change', ev => { estado.ed = ev.target.value; desenharLista(); });
+  $('busca').addEventListener('input', ev => { estado.q = ev.target.value; desenharLista(); });
+  $('limpar').addEventListener('click', limpar);
+  $('tira-tipo').addEventListener('click', () => { estado.tipo = ''; desenharLista(); });
+  $('panorama').addEventListener('click', ev => {
+    const b = ev.target.closest('button');
+    if (!b) return;
+    if ('ed' in b.dataset) Object.assign(estado, {ed: b.dataset.ed, tema: '', tipo: '', q: ''});
+    if ('tema' in b.dataset) { const on = estado.ed === 'todas' && estado.tema === b.dataset.tema; Object.assign(estado, {ed: 'todas', tema: on ? '' : b.dataset.tema}); }
+    if ('tipo' in b.dataset) { const on = estado.ed === 'todas' && estado.tipo === b.dataset.tipo; Object.assign(estado, {ed: 'todas', tipo: on ? '' : b.dataset.tipo}); }
+    desenharLista();
+    irParaLista();
+  });
+  $('radar').addEventListener('click', ev => {
+    const a = ev.target.closest('a.ponto');
+    if (!a) return;
+    ev.preventDefault();
+    abrir(a.dataset.id);
   });
 
   // Reserva: os artigos gravados nesta página, usados se a planilha não responder.
